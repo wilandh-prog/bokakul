@@ -43,10 +43,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Förskottsbetalning från kund är en skuld för företaget.",
+        "statement": "Förskottsbetalning från kund ska bokföras som intäkt direkt när pengarna kommer in.",
         "hint": "Tänk på att du ännu inte utfört arbetet.",
-        "correctAnswer": true,
-        "explanation": "Förskott från kund är en förutbetald intäkt (skuld) eftersom du är skyldig att leverera tjänster/varor.",
+        "correctAnswer": false,
+        "explanation": "Ett förskott är en skuld så länge du inte har levererat. Intäkten bokförs först när varan eller tjänsten är levererad.",
         "level": 9
     },
     {
@@ -84,10 +84,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Förutbetald försäkring är en tillgång.",
+        "statement": "Förutbetald försäkring är en skuld.",
         "hint": "Tänk på att du har betalat för något du ännu inte förbrukat.",
-        "correctAnswer": true,
-        "explanation": "Förutbetald försäkring är en tillgång (1730) eftersom du har en fordran på framtida tjänster.",
+        "correctAnswer": false,
+        "explanation": "Förutbetald försäkring är en tillgång (1730). Du har betalat för skydd som du ännu inte har fått, och har alltså något till godo.",
         "level": 9
     },
     {

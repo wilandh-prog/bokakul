@@ -108,22 +108,25 @@
             <button class="btn btn-primary intro-start-btn" onclick="document.getElementById('intro').style.display='none'">Börja öva</button>
 
             <details class="intro-details">
-                <summary>Vad ingår? (10 nivåer)</summary>
+                <summary>Vad ingår? (13 nivåer)</summary>
                 <ul class="level-list">
                     <li><strong>Grundläggande kontering:</strong> debet, kredit och dubbel bokföring</li>
                     <li><strong>Försäljning och inköp:</strong> grundläggande affärshändelser utan moms</li>
                     <li><strong>Moms:</strong> ingående och utgående moms</li>
                     <li><strong>Momsredovisning:</strong> avsluta och betala moms</li>
-                    <li><strong>Resultaträkning:</strong> intäkter och kostnader</li>
+                    <li><strong>Resultaträkning:</strong> intäkter, kostnader, finansiella poster och årets resultat</li>
                     <li><strong>Kreditfakturor, ränta och kontokort:</strong> vanliga affärshändelser</li>
-                    <li><strong>Löner:</strong> arbetsgivaravgifter och preliminärskatt</li>
+                    <li><strong>Löner:</strong> arbetsgivaravgifter, preliminärskatt, förmåner, semesterlöneskuld och skattefria ersättningar</li>
                     <li><strong>Periodiseringar:</strong> förutbetalda och upplupna poster</li>
                     <li><strong>Mer periodiseringar:</strong> fördjupning i periodisering</li>
                     <li><strong>EU, import och valuta:</strong> internationell handel</li>
+                    <li><strong>Vardagliga kostnader:</strong> telefon, bil, resor, representation och moms 12 % / 6 %</li>
+                    <li><strong>Eget kapital och aktiebolag:</strong> eget uttag, aktiekapital, bolagsskatt och utdelning</li>
+                    <li><strong>Rabatter och kundförluster:</strong> lämnade och erhållna rabatter, öresavrundning, osäkra fordringar</li>
                 </ul>
             </details>
 
-            <p class="intro-cta">Gratis, direkt i webbläsaren, ingen registrering. Välj nivå nedan och börja öva. Vill du läsa på först? Se <a href="wiki/">wikin</a>.</p>
+            <p class="intro-cta">Gratis, direkt i webbläsaren, ingen registrering. Välj nivå nedan och börja öva, eller använd <em>Hitta en specifik uppgift</em> för att gå direkt till ett visst ämne. Vill du läsa på först? Se <a href="wiki/">wikin</a>.</p>
         </section>
 
         <main id="main-content" aria-label="Övningsområde">
@@ -140,8 +143,23 @@
                     <option value="8">Nivå 8 - Periodiseringar och avyttringar</option>
                     <option value="9">Nivå 9 - Mer periodiseringar</option>
                     <option value="10">Nivå 10 - EU, import och valuta</option>
+                    <option value="11">Nivå 11 - Vardagliga kostnader och moms 12 % / 6 %</option>
+                    <option value="12">Nivå 12 - Eget kapital och aktiebolag</option>
+                    <option value="13">Nivå 13 - Rabatter, öresavrundning och kundförluster</option>
                 </select>
             </div>
+
+            <details class="task-finder" id="task-finder">
+                <summary>🔎 Hitta en specifik uppgift</summary>
+                <div class="task-finder-body">
+                    <label for="task-search" class="visually-hidden">Sök uppgift</label>
+                    <input type="search" id="task-search" class="task-search"
+                           placeholder="Sök i alla nivåer, t.ex. ”sälja maskin”, ”moms”, ”lön”..."
+                           autocomplete="off">
+                    <p id="task-finder-info" class="task-finder-info"></p>
+                    <ul id="task-list" class="task-list" aria-live="polite"></ul>
+                </div>
+            </details>
 
             <div class="event-card">
                 <div class="event-header">

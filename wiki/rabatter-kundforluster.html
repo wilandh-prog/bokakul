@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rabatter, öresavrundning och kundförluster | BokaKul Wiki</title>
+    <meta name="description" content="Lär dig bokföra lämnade och erhållna rabatter, kassarabatt, öresavrundning samt osäkra kundfordringar och kundförluster.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="wiki.css">
+    <script src="wiki-navigation.js"></script>
+</head>
+<body>
+    <div class="wiki-container">
+        <header class="wiki-header">
+            <h1><img src="../logga.png" alt="BokaKul" class="site-logo"> Wiki</h1>
+            <a href="../index.html" class="btn btn-secondary">Tillbaka till appen</a>
+        </header>
+
+        <main class="wiki-content">
+            <nav class="wiki-nav">
+                <h2>Ämnen</h2>
+                <ol class="wiki-topic-list">
+                    <li><a href="grundlaggande.html">Grundläggande kontering</a></li>
+                    <li><a href="forsaljning-inkop.html">Försäljning och inköp</a></li>
+                    <li><a href="moms.html">Moms</a></li>
+                    <li><a href="momsredovisning.html">Momsredovisning</a></li>
+                    <li><a href="resultatrakning.html">Resultaträkning</a></li>
+                    <li><a href="kreditfakturor.html">Kreditfakturor, ränta och kontokort</a></li>
+                    <li><a href="loner.html">Löner</a></li>
+                    <li><a href="periodiseringar.html">Periodiseringar</a></li>
+                    <li><a href="mer-periodiseringar.html">Mer periodiseringar</a></li>
+                    <li><a href="eu-import-valuta.html">EU, import och valuta</a></li>
+                    <li><a href="vardagliga-kostnader.html">Vardagliga kostnader</a></li>
+                    <li><a href="eget-kapital-aktiebolag.html">Eget kapital och aktiebolag</a></li>
+                    <li><a href="rabatter-kundforluster.html" class="active">Rabatter och kundförluster</a></li>
+                </ol>
+            </nav>
+
+            <article class="wiki-article">
+                <h2>Rabatter, öresavrundning och kundförluster</h2>
+
+                <p>Alla affärer går inte exakt som på fakturan. Kunden får rabatt, beloppet avrundas till hela kronor, eller så betalar kunden aldrig. Den här sidan handlar om hur du bokför när det slutliga beloppet inte blir det du först tänkt dig.</p>
+
+                <h3>Rabatt direkt på fakturan</h3>
+                <p>Står rabatten direkt på fakturan behöver du inte bokföra den separat. Du bokför bara nettobeloppet, alltså priset efter rabatt. Momsen räknas också på beloppet efter rabatt.</p>
+                <p>Exempel: varor för 20 000 kr med 10 % rabatt. Du bokför försäljning 18 000 kr och moms 4 500 kr.</p>
+
+                <h3>Rabatt i efterhand: lämnade rabatter</h3>
+                <p>Ger du kunden rabatt efter att fakturan skickats, till exempel via en kreditnota, bokförs den på 3730 Lämnade rabatter. Rabatten minskar också din utgående moms.</p>
+
+                <div class="kontering-example">
+                    <h4>Kunden får 1 000 kr exkl. moms i rabatt i efterhand:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>3730 Lämnade rabatter</td>
+                            <td>1 000</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2610 Utgående moms 25 %</td>
+                            <td>250</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>1510 Kundfordringar</td>
+                            <td></td>
+                            <td>1 250</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Kassarabatt</h3>
+                <p>Kassarabatt är en rabatt för att kunden betalar snabbt, till exempel 2 % om fakturan betalas inom 10 dagar. Kunden betalar då mindre än fakturabeloppet, men hela kundfordran ska ändå nollställas. Mellanskillnaden är rabatt och moms.</p>
+
+                <div class="kontering-example">
+                    <h4>Kunden betalar en faktura på 12 500 kr med 2 % kassarabatt (250 kr inkl. moms):</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>1930 Företagskonto</td>
+                            <td>12 250</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>3730 Lämnade rabatter</td>
+                            <td>200</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2610 Utgående moms 25 %</td>
+                            <td>50</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>1510 Kundfordringar</td>
+                            <td></td>
+                            <td>12 500</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Erhållna rabatter</h3>
+                <p>När du själv får rabatt från en leverantör blir det spegelvänt. Rabatten bokförs på kredit 4730 Erhållna rabatter, och din ingående moms minskar, alltså kredit 2640. Leverantörsskulden minskar på debet 2440.</p>
+
+                <h3>Öresavrundning</h3>
+                <p>Vid kontant betalning avrundas beloppet till hela kronor. Skillnaden bokförs på 3740 Öres- och kronutjämning. Betalar kunden för mycket bokförs skillnaden på kredit, och betalar kunden för lite på debet.</p>
+
+                <div class="kontering-example">
+                    <h4>Försäljning 99 kr + 24,75 kr moms = 123,75 kr. Kunden betalar 124 kr:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>1910 Kassa</td>
+                            <td>124,00</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>3010 Varuförsäljning</td>
+                            <td></td>
+                            <td>99,00</td>
+                        </tr>
+                        <tr>
+                            <td>2610 Utgående moms 25 %</td>
+                            <td></td>
+                            <td>24,75</td>
+                        </tr>
+                        <tr>
+                            <td>3740 Öres- och kronutjämning</td>
+                            <td></td>
+                            <td>0,25</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Kundförluster: när kunden inte betalar</h3>
+                <p>En obetald faktura går igenom tre steg, beroende på hur säker du är på att pengarna är förlorade:</p>
+                <ul>
+                    <li><strong>Osäker fordran:</strong> kunden har betalningssvårigheter. Flytta fordran från 1510 till 1515 Osäkra kundfordringar, med hela beloppet inkl. moms.</li>
+                    <li><strong>Befarad förlust:</strong> vid bokslutet tror du att pengarna inte kommer in. Bokför en kostnad exkl. moms på 6352 Befarade kundförluster, mot 1519 Nedskrivning av kundfordringar. Momsen får du inte tillbaka ännu.</li>
+                    <li><strong>Konstaterad förlust:</strong> det är säkert att pengarna är förlorade, till exempel efter en konkurs. Nu får du tillbaka momsen. Kostnaden bokförs på 6351 Konstaterade kundförluster.</li>
+                </ul>
+
+                <div class="kontering-example">
+                    <h4>Kunden går i konkurs. Fordran på 12 500 kr inkl. moms är förlorad:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>6351 Konstaterade kundförluster</td>
+                            <td>10 000</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2610 Utgående moms 25 %</td>
+                            <td>2 500</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>1510 Kundfordringar</td>
+                            <td></td>
+                            <td>12 500</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Momsen du redovisade när du fakturerade får du tillbaka genom att debitera 2610. Om fordran redan låg på 1515 krediterar du 1515 i stället för 1510.</p>
+                </div>
+
+                <p>Om du tidigare bokfört en befarad förlust för samma fordran måste den återföras när förlusten blir konstaterad: debet 1519 och kredit 6352. Annars skulle förlusten räknas två gånger.</p>
+
+                <div class="wiki-cta">
+                    <p>Öva på detta ämne:</p>
+                    <a href="../index.html?level=13" class="btn btn-primary">Öva på rabatter och kundförluster</a>
+                </div>
+
+                <nav class="wiki-article-nav">
+                    <a href="eget-kapital-aktiebolag.html">← Föregående: Eget kapital och aktiebolag</a>
+                    <span></span>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="wiki-footer">
+            <p>Del av <a href="../index.html">BokaKul</a></p>
+        </footer>
+    </div>
+</body>
+</html>

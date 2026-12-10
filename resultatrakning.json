@@ -43,10 +43,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Vid förlust debiteras konto 2019 och krediteras 8999.",
+        "statement": "Vid förlust debiteras konto 8999 och krediteras 2019.",
         "hint": "Tänk på hur förlust minskar eget kapital.",
-        "correctAnswer": true,
-        "explanation": "Förlust minskar eget kapital - debet 2019 och kredit 8999.",
+        "correctAnswer": false,
+        "explanation": "Det är så vinst bokförs. En förlust minskar eget kapital och bokförs tvärtom: debet 2019, kredit 8999.",
         "level": 5
     },
     {
@@ -111,10 +111,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Konto 2019 är ett skuldkonto för årets resultat i eget kapital.",
-        "hint": "Titta på kontonumret - 2xxx är skulder och eget kapital.",
-        "correctAnswer": true,
-        "explanation": "Konto 2019 är ett eget kapital-konto (skuldkonto) där årets resultat bokförs.",
+        "statement": "Konto 2019 Årets resultat hör till resultaträkningen.",
+        "hint": "Titta på kontonumret. Vilken kontoklass börjar på 2?",
+        "correctAnswer": false,
+        "explanation": "Konto 2019 tillhör kontoklass 2, eget kapital och skulder, och står alltså i balansräkningen. Dit förs resultatet från resultaträkningen vid bokslutet.",
         "level": 5
     },
     {
@@ -150,6 +150,103 @@
         "correctAnswer": [
             { "account": "2019", "side": "debet", "amount": 3000 },
             { "account": "8999", "side": "kredit", "amount": 3000 }
+        ],
+        "level": 5
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Konton som börjar på 3 är intäktskonton.",
+        "hint": "Tänk på BAS-kontoplanens kontoklasser: 1 tillgångar, 2 skulder och eget kapital, 3 ...",
+        "correctAnswer": true,
+        "explanation": "Kontoklass 3 är rörelsens intäkter, till exempel 3010 Varuförsäljning och 3030 Utförda uppdrag.",
+        "level": 5
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Här är några av årets resultatkonton. Dra varje konto till den sida där det normalt bokförs: kostnader på debet och intäkter på kredit.",
+        "hint": "Intäkter ökar på kredit och kostnader ökar på debet. Ränteintäkter är en intäkt även om de ligger i klass 8.",
+        "blocks": [
+            { "account": "3010", "name": "Varuförsäljning", "amount": 300000 },
+            { "account": "4010", "name": "Varuinköp", "amount": 150000 },
+            { "account": "5010", "name": "Lokalhyra", "amount": 60000 },
+            { "account": "7010", "name": "Löner", "amount": 80000 },
+            { "account": "8310", "name": "Ränteintäkter", "amount": 2000 }
+        ],
+        "correctAnswer": {
+            "debet": ["4010", "5010", "7010"],
+            "kredit": ["3010", "8310"]
+        },
+        "level": 5
+    },
+    {
+        "description": "Banken sätter in 1 200 kr i ränta på företagskontot. Kontera ränteintäkten.",
+        "hint": "Ränteintäkter är en finansiell intäkt som bokförs på kredit 8310. Företagskontot ökar.",
+        "correctAnswer": [
+            { "account": "1930", "side": "debet", "amount": 1200 },
+            { "account": "8310", "side": "kredit", "amount": 1200 }
+        ],
+        "level": 5
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "När företaget köper en maskin redovisas hela köpesumman som en kostnad i årets resultaträkning.",
+        "hint": "En maskin används i flera år. Hur fördelas kostnaden?",
+        "correctAnswer": false,
+        "explanation": "En maskin är en anläggningstillgång och tas upp i balansräkningen. Kostnaden fördelas över åren genom avskrivningar, och det är avskrivningen som syns i resultaträkningen.",
+        "level": 5
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Dra varje resultatkonto till den sida där det normalt bokförs: kostnader på debet och intäkter på kredit.",
+        "hint": "Vinst vid avyttring är en intäkt. Avskrivningar och räntekostnader är kostnader.",
+        "blocks": [
+            { "account": "3030", "name": "Utförda uppdrag", "amount": 120000 },
+            { "account": "6310", "name": "Försäkringar", "amount": 8000 },
+            { "account": "7832", "name": "Avskrivning mask/inve", "amount": 15000 },
+            { "account": "3973", "name": "Vinst vid avyttring", "amount": 5000 },
+            { "account": "8410", "name": "Räntekostnader", "amount": 4000 }
+        ],
+        "correctAnswer": {
+            "debet": ["6310", "7832", "8410"],
+            "kredit": ["3030", "3973"]
+        },
+        "level": 5
+    },
+    {
+        "description": "Årets intäkter: varuförsäljning 400 000 kr, utförda uppdrag 50 000 kr, ränteintäkter 4 000 kr. Kostnader: varuinköp 220 000 kr, lokalhyra 60 000 kr, löner 100 000 kr, arbetsgivaravgifter 31 420 kr, räntekostnader 6 000 kr. Bokför överföring av årets resultat.",
+        "hint": "Intäkter totalt 454 000 kr. Kostnader totalt 417 420 kr. Vinst = 36 580 kr: debet 8999, kredit 2019.",
+        "correctAnswer": [
+            { "account": "8999", "side": "debet", "amount": 36580 },
+            { "account": "2019", "side": "kredit", "amount": 36580 }
+        ],
+        "level": 5
+    },
+    {
+        "description": "Årets intäkter: varuförsäljning 120 000 kr, ränteintäkter 1 000 kr. Kostnader: varuinköp 70 000 kr, lokalhyra 36 000 kr, telefon 6 000 kr, bilkostnader 15 000 kr. Bokför överföring av årets resultat.",
+        "hint": "Intäkter 121 000 kr, kostnader 127 000 kr. Det är en förlust på 6 000 kr: debet 2019, kredit 8999.",
+        "correctAnswer": [
+            { "account": "2019", "side": "debet", "amount": 6000 },
+            { "account": "8999", "side": "kredit", "amount": 6000 }
+        ],
+        "level": 5
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Ränteintäkter och räntekostnader redovisas under finansiella poster, efter rörelseresultatet.",
+        "hint": "Resultaträkningen delas upp i rörelsens poster och finansiella poster.",
+        "correctAnswer": true,
+        "explanation": "Rörelseresultatet visar vad själva verksamheten ger. Därefter kommer finansiella poster som räntor, och då får man resultatet efter finansiella poster.",
+        "level": 5
+    },
+    {
+        "description": "Årets intäkter: utförda uppdrag 250 000 kr, vinst vid försäljning av en maskin 10 000 kr. Kostnader: lokalhyra 48 000 kr, försäkringar 12 000 kr, avskrivningar 20 000 kr, löner 90 000 kr, arbetsgivaravgifter 28 278 kr. Bokför överföring av årets resultat.",
+        "hint": "Intäkter 260 000 kr. Kostnader 198 278 kr. Vinst = 61 722 kr.",
+        "correctAnswer": [
+            { "account": "8999", "side": "debet", "amount": 61722 },
+            { "account": "2019", "side": "kredit", "amount": 61722 }
         ],
         "level": 5
     }

@@ -92,10 +92,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Valutakursvinster bokförs på konto 8330.",
+        "statement": "Valutakursvinster bokförs på konto 3010 Varuförsäljning.",
         "hint": "Konton i 8-klassen är finansiella intäkter och kostnader.",
-        "correctAnswer": true,
-        "explanation": "Valutakursvinster är finansiella intäkter och bokförs på konto 8330.",
+        "correctAnswer": false,
+        "explanation": "Valutakursvinster är finansiella intäkter och bokförs på 8330, inte som försäljning.",
         "level": 10
     },
     {
@@ -221,10 +221,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Vid EU-varuförvärv med omvänd skattskyldighet tar utgående och ingående moms ut varandra om företaget har full avdragsrätt.",
-        "hint": "Tänk på att samma belopp bokförs på båda momskontona.",
-        "correctAnswer": true,
-        "explanation": "Ja, vid full avdragsrätt blir nettoeffekten av momsen noll eftersom samma belopp debiteras 2645 (ingående) och krediteras 2615 (utgående).",
+        "statement": "Vid köp av varor från ett annat EU-land med omvänd skattskyldighet står svensk moms på leverantörens faktura.",
+        "hint": "Vem är det som redovisar momsen vid omvänd skattskyldighet?",
+        "correctAnswer": false,
+        "explanation": "Fakturan är utan moms. Det är köparen som själv räknar fram och redovisar momsen, på 2615 och 2645.",
         "level": 10
     }
 ]

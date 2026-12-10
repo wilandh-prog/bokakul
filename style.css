@@ -249,6 +249,115 @@ main {
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
 }
 
+/* Hitta uppgift */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.task-finder {
+    margin-bottom: 20px;
+    border: 2px solid #e0e4f7;
+    border-radius: 8px;
+    background: #f8f9ff;
+}
+
+.task-finder summary {
+    padding: 12px 15px;
+    color: #667eea;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.task-finder-body {
+    padding: 0 15px 15px;
+}
+
+.task-search {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.task-search:focus {
+    outline: none;
+    border-color: #5568d3;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.task-finder-info {
+    margin: 10px 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.task-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border: 1px solid #e0e4f7;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+    color: #333;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.task-item:hover,
+.task-item:focus-visible {
+    border-color: #667eea;
+    background: #eef0fd;
+}
+
+.task-item.current {
+    border-color: #667eea;
+    border-width: 2px;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 0.8em;
+}
+
+.task-tag {
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e0e4f7;
+    color: #4a55a2;
+    font-weight: 600;
+}
+
+.task-tag.type {
+    background: #f1f1f1;
+    color: #555;
+    font-weight: 500;
+}
+
+.task-text {
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
 .booking-area h3 {
     color: #667eea;
     margin-bottom: 20px;

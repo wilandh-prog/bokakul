@@ -43,10 +43,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "En skuld ökar på kreditsidan.",
+        "statement": "En skuld ökar på debetsidan.",
         "hint": "Tänk på huvudregeln för skulder.",
-        "correctAnswer": true,
-        "explanation": "Skulder ökar på kredit och minskar på debet.",
+        "correctAnswer": false,
+        "explanation": "Skulder ökar på kredit och minskar på debet. Det är tvärtom mot tillgångar.",
         "level": 1
     },
     {

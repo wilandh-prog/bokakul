@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Löner | BokaKul Wiki</title>
-    <meta name="description" content="Lär dig bokföra löner, arbetsgivaravgifter och preliminärskatt. Allt som händer när någon får betalt.">
+    <meta name="description" content="Lär dig bokföra löner, arbetsgivaravgifter, preliminärskatt, förmåner, löneförskott, skattefria ersättningar och semesterlöneskuld.">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="wiki.css">
     <script src="wiki-navigation.js"></script>
@@ -30,6 +30,9 @@
                     <li><a href="periodiseringar.html">Periodiseringar</a></li>
                     <li><a href="mer-periodiseringar.html">Mer periodiseringar</a></li>
                     <li><a href="eu-import-valuta.html">EU, import och valuta</a></li>
+                    <li><a href="vardagliga-kostnader.html">Vardagliga kostnader</a></li>
+                    <li><a href="eget-kapital-aktiebolag.html">Eget kapital och aktiebolag</a></li>
+                    <li><a href="rabatter-kundforluster.html">Rabatter och kundförluster</a></li>
                 </ol>
             </nav>
 
@@ -49,10 +52,10 @@
                     <li>Arbetsgivaravgifter: 9 426 kr. 31,42% ovanpå bruttolönen. Ytterligare en kostnad för dig.</li>
                 </ul>
 
-                <h3>Steg 1: Bokföra lönen</h3>
+                <h3>Steg 1: Bokföra och betala ut lönen</h3>
 
                 <div class="kontering-example">
-                    <h4>Lön 30 000 kr, skatt 9 000 kr:</h4>
+                    <h4>Lön 30 000 kr, skatt 9 000 kr, nettolön betalas från företagskontot:</h4>
                     <table class="kontering-table">
                         <tr>
                             <th>Konto</th>
@@ -70,13 +73,15 @@
                             <td>9 000</td>
                         </tr>
                         <tr>
-                            <td>2820 Nettolöneskuld</td>
+                            <td>1930 Företagskonto</td>
                             <td></td>
                             <td>21 000</td>
                         </tr>
                     </table>
-                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Löneutgiften bokförs, skulder uppstår för skatt och nettolön.</p>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Hela bruttolönen är kostnad. Skatten blir en skuld till Skatteverket och nettolönen lämnar företagskontot.</p>
                 </div>
+
+                <p>Vissa företag bokför lönen innan den betalas ut. Då krediteras 2820 Nettolöneskuld i stället för 1930, och när lönen betalas ut bokförs debet 2820, kredit 1930. Resultatet blir detsamma. I övningarna betalas lönen ut direkt.</p>
 
                 <h3>Steg 2: Bokföra arbetsgivaravgifter</h3>
 
@@ -101,34 +106,11 @@
                     </table>
                 </div>
 
-                <h3>Steg 3: Betala ut nettolönen</h3>
+                <h3>Steg 3: Föra över skulderna till skattekontot</h3>
+                <p>Skatten och arbetsgivaravgifterna redovisas i arbetsgivardeklarationen och dras från företagets skattekonto hos Skatteverket. Skulderna på 2710 och 2730 flyttas då över till 1630 Skattekonto.</p>
 
                 <div class="kontering-example">
-                    <h4>Utbetalning till anställd:</h4>
-                    <table class="kontering-table">
-                        <tr>
-                            <th>Konto</th>
-                            <th>Debet</th>
-                            <th>Kredit</th>
-                        </tr>
-                        <tr>
-                            <td>2820 Nettolöneskuld</td>
-                            <td>21 000</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>1930 Företagskonto</td>
-                            <td></td>
-                            <td>21 000</td>
-                        </tr>
-                    </table>
-                </div>
-
-                <h3>Steg 4: Betala skatt och avgifter till Skatteverket</h3>
-                <p>Den 12:e varje månad (eller 17:e för större företag) ska skatten och arbetsgivaravgifterna betalas in.</p>
-
-                <div class="kontering-example">
-                    <h4>Betalning till Skatteverket:</h4>
+                    <h4>Överföring till skattekontot:</h4>
                     <table class="kontering-table">
                         <tr>
                             <th>Konto</th>
@@ -146,6 +128,30 @@
                             <td></td>
                         </tr>
                         <tr>
+                            <td>1630 Skattekonto</td>
+                            <td></td>
+                            <td>18 426</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Steg 4: Betala in till skattekontot</h3>
+                <p>Pengarna ska normalt finnas på skattekontot den 12:e i månaden efter löneutbetalningen. Det finns undantag, bland annat i januari och augusti och för stora företag.</p>
+
+                <div class="kontering-example">
+                    <h4>Inbetalning från företagskontot till skattekontot:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>1630 Skattekonto</td>
+                            <td>18 426</td>
+                            <td></td>
+                        </tr>
+                        <tr>
                             <td>1930 Företagskonto</td>
                             <td></td>
                             <td>18 426</td>
@@ -157,6 +163,113 @@
                 <p>Total utgift för företaget: 30 000 + 9 426 = 39 426 kr. Den anställda får 21 000 kr utbetalt. Resten, 18 426 kr, går till Skatteverket.</p>
 
                 <p>Det är värt att komma ihåg när du sätter löner. En anställd som vill ha 25 000 i nettolön kostar dig betydligt mer än så. Räkna med en faktor på ungefär 1,5 för att gå från nettolön till total kostnad.</p>
+
+                <h3>Förmåner</h3>
+                <p>En förmån är något den anställda får av arbetsgivaren utöver lönen, till exempel fri bil. Förmånen har ett förmånsvärde som läggs ihop med bruttolönen. Både skatten och arbetsgivaravgifterna beräknas på summan, men förmånen betalas inte ut i pengar.</p>
+                <p>Exempel: bruttolön 30 000 kr och bilförmån värd 4 000 kr. Skatten (30 %) räknas på 34 000 kr och blir 10 200 kr. Den anställda får 30 000 − 10 200 = 19 800 kr utbetalt. Arbetsgivaravgifterna blir 34 000 × 31,42 % = 10 683 kr.</p>
+
+                <div class="kontering-example">
+                    <h4>Löneutbetalning med bilförmån:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>7010 Löner</td>
+                            <td>30 000</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2710 Personalskatt</td>
+                            <td></td>
+                            <td>10 200</td>
+                        </tr>
+                        <tr>
+                            <td>1930 Företagskonto</td>
+                            <td></td>
+                            <td>19 800</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Löneförskott</h3>
+                <p>Får en anställd en del av lönen i förväg är det ännu ingen lönekostnad. Det är en fordran på den anställda, som bokförs på 1610 Förskott till anställda. När lönen sedan betalas ut dras förskottet av.</p>
+
+                <div class="kontering-example">
+                    <h4>Månadslön 30 000 kr, skatt 9 000 kr, tidigare förskott 5 000 kr dras av:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>7010 Löner</td>
+                            <td>30 000</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2710 Personalskatt</td>
+                            <td></td>
+                            <td>9 000</td>
+                        </tr>
+                        <tr>
+                            <td>1610 Förskott till anställda</td>
+                            <td></td>
+                            <td>5 000</td>
+                        </tr>
+                        <tr>
+                            <td>1930 Företagskonto</td>
+                            <td></td>
+                            <td>16 000</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">När förskottet betalades ut bokfördes debet 1610, kredit 1930.</p>
+                </div>
+
+                <h3>Skattefria ersättningar</h3>
+                <p>Milersättning för egen bil i tjänsten och traktamente vid tjänsteresor är skattefria upp till Skatteverkets belopp. De är inte lön, så ingen skatt dras och inga arbetsgivaravgifter tillkommer.</p>
+                <ul>
+                    <li><strong>7331 Skattefria bilersättningar:</strong> milersättning, 25 kr per mil för egen bil.</li>
+                    <li><strong>7321 Skattefria traktamenten:</strong> traktamente vid tjänsteresor inom Sverige. Beloppen ändras varje år.</li>
+                </ul>
+                <p>Exempel: 40 mil i tjänsten ger 40 × 25 = 1 000 kr. Debet 7331, kredit 1930.</p>
+
+                <h3>Semesterlöneskuld</h3>
+                <p>Anställda tjänar in semester under året. Semester som är intjänad men inte uttagen vid bokslutet är en skuld till de anställda och en kostnad för året. Den bokförs på 2920 Upplupna semesterlöner. Även de sociala avgifterna på skulden ska bokföras.</p>
+
+                <div class="kontering-example">
+                    <h4>Semesterlöneskuld 20 000 kr, sociala avgifter 31,42 % = 6 284 kr:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>7090 Förändring av semesterlöneskuld</td>
+                            <td>20 000</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2920 Upplupna semesterlöner</td>
+                            <td></td>
+                            <td>20 000</td>
+                        </tr>
+                        <tr>
+                            <td>7519 Sociala avgifter för semesterlöner</td>
+                            <td>6 284</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2940 Upplupna sociala avgifter</td>
+                            <td></td>
+                            <td>6 284</td>
+                        </tr>
+                    </table>
+                </div>
 
                 <div class="wiki-cta">
                     <p>Öva på detta ämne:</p>

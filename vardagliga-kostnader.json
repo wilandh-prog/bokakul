@@ -1,0 +1,258 @@
+[
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Hotellövernattningar har 12 % moms.",
+        "hint": "Hotell och restaurang har samma momssats.",
+        "correctAnswer": true,
+        "explanation": "Rumsuthyrning på hotell har 12 % moms, precis som restaurang- och cateringtjänster.",
+        "level": 11
+    },
+    {
+        "description": "Du betalar företagets telefonräkning på 800 kr exkl. moms (25 %) från företagskontot. Kontera denna händelse.",
+        "hint": "Telefon bokförs på 6200 (Tele och post). Momsen 25 % är ingående moms som du får dra av.",
+        "correctAnswer": [
+            { "account": "6200", "side": "debet", "amount": 800 },
+            { "account": "2640", "side": "debet", "amount": 200 },
+            { "account": "1930", "side": "kredit", "amount": 1000 }
+        ],
+        "level": 11
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Du betalar en telefonräkning på 1 500 kr inkl. moms från företagskontot. Dra kontona till rätt sida.",
+        "hint": "Kostnaden och den ingående momsen hamnar på debet. Pengarna lämnar företagskontot.",
+        "blocks": [
+            { "account": "6200", "name": "Tele och post", "amount": 1200 },
+            { "account": "2640", "name": "Ingående moms", "amount": 300 },
+            { "account": "1930", "name": "Företagskonto", "amount": 1500 }
+        ],
+        "correctAnswer": {
+            "debet": ["6200", "2640"],
+            "kredit": ["1930"]
+        },
+        "level": 11
+    },
+    {
+        "description": "Du tankar företagets bil för 1 250 kr inkl. moms (25 %) och betalar med företagskontots kort. Kontera denna händelse.",
+        "hint": "Beloppet är inklusive moms. Dela med 1,25 för att få beloppet exkl. moms. Drivmedel bokförs på 5610 (Driftkostnader bilar).",
+        "correctAnswer": [
+            { "account": "5610", "side": "debet", "amount": 1000 },
+            { "account": "2640", "side": "debet", "amount": 250 },
+            { "account": "1930", "side": "kredit", "amount": 1250 }
+        ],
+        "level": 11
+    },
+    {
+        "description": "Du får en faktura från städfirman på 4 000 kr exkl. moms (25 %). Fakturan betalas senare. Kontera fakturan.",
+        "hint": "Städning bokförs på 5060. Eftersom du betalar senare uppstår en leverantörsskuld.",
+        "correctAnswer": [
+            { "account": "5060", "side": "debet", "amount": 4000 },
+            { "account": "2640", "side": "debet", "amount": 1000 },
+            { "account": "2440", "side": "kredit", "amount": 5000 }
+        ],
+        "level": 11
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "När du köper frimärken bokför du 25 % ingående moms.",
+        "hint": "Alla varor och tjänster har inte moms.",
+        "correctAnswer": false,
+        "explanation": "Frimärken är momsfria. Hela beloppet bokförs som kostnad på 6200 (Tele och post), utan ingående moms.",
+        "level": 11
+    },
+    {
+        "description": "Du köper frimärken för 600 kr och betalar kontant. Kontera denna händelse.",
+        "hint": "Frimärken är momsfria, så det blir bara två rader: kostnad på 6200 och betalning från kassan.",
+        "correctAnswer": [
+            { "account": "6200", "side": "debet", "amount": 600 },
+            { "account": "1910", "side": "kredit", "amount": 600 }
+        ],
+        "level": 11
+    },
+    {
+        "description": "Du köper kopieringspapper och rengöringsmedel för 1 500 kr inkl. moms (25 %) och betalar kontant. Kontera denna händelse.",
+        "hint": "Förbrukningsmaterial bokförs på 5460. Räkna ut momsen: 1 500 / 1,25 = beloppet exkl. moms.",
+        "correctAnswer": [
+            { "account": "5460", "side": "debet", "amount": 1200 },
+            { "account": "2640", "side": "debet", "amount": 300 },
+            { "account": "1910", "side": "kredit", "amount": 1500 }
+        ],
+        "level": 11
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Du får en faktura från städfirman på 2 500 kr inkl. moms. Dra kontona till rätt sida.",
+        "hint": "Kostnad och ingående moms på debet. Skulden till leverantören ökar på kredit.",
+        "blocks": [
+            { "account": "5060", "name": "Städning", "amount": 2000 },
+            { "account": "2640", "name": "Ingående moms", "amount": 500 },
+            { "account": "2440", "name": "Leverantörsskulder", "amount": 2500 }
+        ],
+        "correctAnswer": {
+            "debet": ["5060", "2640"],
+            "kredit": ["2440"]
+        },
+        "level": 11
+    },
+    {
+        "description": "Du bor på hotell under en tjänsteresa och betalar 2 240 kr inkl. moms (12 %) från företagskontot. Kontera denna händelse.",
+        "hint": "Hotell har 12 % moms. Dela med 1,12 för att få beloppet exkl. moms. Bokför kostnaden på 5800 (Resekostnader).",
+        "correctAnswer": [
+            { "account": "5800", "side": "debet", "amount": 2000 },
+            { "account": "2640", "side": "debet", "amount": 240 },
+            { "account": "1930", "side": "kredit", "amount": 2240 }
+        ],
+        "level": 11
+    },
+    {
+        "description": "Du köper en tågbiljett för en tjänsteresa inom Sverige för 530 kr inkl. moms (6 %) och betalar från företagskontot. Kontera denna händelse.",
+        "hint": "Persontransporter inom Sverige har 6 % moms. Dela med 1,06 för att få beloppet exkl. moms.",
+        "correctAnswer": [
+            { "account": "5800", "side": "debet", "amount": 500 },
+            { "account": "2640", "side": "debet", "amount": 30 },
+            { "account": "1930", "side": "kredit", "amount": 530 }
+        ],
+        "level": 11
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Böcker och persontransporter, till exempel tåg och taxi, har 6 % moms.",
+        "hint": "Det finns tre momssatser i Sverige: 25 %, 12 % och 6 %.",
+        "correctAnswer": true,
+        "explanation": "Böcker, tidningar och persontransporter inom Sverige har 6 % moms.",
+        "level": 11
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Du åker taxi i tjänsten för 318 kr inkl. moms (6 %) och betalar från företagskontot. Dra kontona till rätt sida.",
+        "hint": "318 / 1,06 = 300 kr exkl. moms. Kostnaden och momsen på debet.",
+        "blocks": [
+            { "account": "5800", "name": "Resekostnader", "amount": 300 },
+            { "account": "2640", "name": "Ingående moms", "amount": 18 },
+            { "account": "1930", "name": "Företagskonto", "amount": 318 }
+        ],
+        "correctAnswer": {
+            "debet": ["5800", "2640"],
+            "kredit": ["1930"]
+        },
+        "level": 11
+    },
+    {
+        "description": "Du köper facklitteratur till företaget för 1 060 kr inkl. moms (6 %) och betalar från företagskontot. Kontera denna händelse.",
+        "hint": "Böcker har 6 % moms. Facklitteratur bokförs på 6970.",
+        "correctAnswer": [
+            { "account": "6970", "side": "debet", "amount": 1000 },
+            { "account": "2640", "side": "debet", "amount": 60 },
+            { "account": "1930", "side": "kredit", "amount": 1060 }
+        ],
+        "level": 11
+    },
+    {
+        "description": "Ditt café säljer smörgåsar och kaffe för 8 000 kr exkl. moms (12 %). Kunderna betalar kontant. Kontera försäljningen.",
+        "hint": "Restaurang- och caféförsäljning har 12 % moms, som bokförs på 2620 (Utgående moms 12 %).",
+        "correctAnswer": [
+            { "account": "1910", "side": "debet", "amount": 8960 },
+            { "account": "3010", "side": "kredit", "amount": 8000 },
+            { "account": "2620", "side": "kredit", "amount": 960 }
+        ],
+        "level": 11
+    },
+    {
+        "description": "Din restaurang fakturerar en kund för en cateringbeställning på 12 000 kr exkl. moms (12 %). Kontera fakturan.",
+        "hint": "Catering har 12 % moms. Kunden betalar senare, så det blir en kundfordran.",
+        "correctAnswer": [
+            { "account": "1510", "side": "debet", "amount": 13440 },
+            { "account": "3010", "side": "kredit", "amount": 12000 },
+            { "account": "2620", "side": "kredit", "amount": 1440 }
+        ],
+        "level": 11
+    },
+    {
+        "description": "Din bokhandel säljer böcker på kredit för 15 000 kr exkl. moms (6 %). Kontera försäljningen.",
+        "hint": "Böcker har 6 % moms, som bokförs på 2630 (Utgående moms 6 %).",
+        "correctAnswer": [
+            { "account": "1510", "side": "debet", "amount": 15900 },
+            { "account": "3010", "side": "kredit", "amount": 15000 },
+            { "account": "2630", "side": "kredit", "amount": 900 }
+        ],
+        "level": 11
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Din bokhandel säljer böcker för 5 000 kr exkl. moms (6 %) mot kontant betalning. Dra kontona till rätt sida.",
+        "hint": "Kassan ökar på debet. Försäljningen och den utgående momsen på kredit.",
+        "blocks": [
+            { "account": "1910", "name": "Kassa", "amount": 5300 },
+            { "account": "3010", "name": "Varuförsäljning", "amount": 5000 },
+            { "account": "2630", "name": "Utgående moms 6 %", "amount": 300 }
+        ],
+        "correctAnswer": {
+            "debet": ["1910"],
+            "kredit": ["3010", "2630"]
+        },
+        "level": 11
+    },
+    {
+        "description": "Din bokhandel säljer på kredit böcker för 10 000 kr (6 % moms) och kontorsmaterial för 4 000 kr (25 % moms). Beloppen är exkl. moms. Kontera fakturan.",
+        "hint": "Räkna momsen separat för varje momssats: 6 % på böckerna (2630) och 25 % på kontorsmaterialet (2610). Kundfordran är summan inkl. all moms.",
+        "correctAnswer": [
+            { "account": "1510", "side": "debet", "amount": 15600 },
+            { "account": "3010", "side": "kredit", "amount": 14000 },
+            { "account": "2630", "side": "kredit", "amount": 600 },
+            { "account": "2610", "side": "kredit", "amount": 1000 }
+        ],
+        "level": 11
+    },
+    {
+        "description": "Din restaurang säljer under dagen mat för 20 000 kr (12 % moms) och alkoholdrycker för 4 000 kr (25 % moms). Beloppen är exkl. moms och betalas kontant. Kontera dagens försäljning.",
+        "hint": "Mat på restaurang har 12 % moms (2620), men alkohol har alltid 25 % moms (2610).",
+        "correctAnswer": [
+            { "account": "1910", "side": "debet", "amount": 27400 },
+            { "account": "3010", "side": "kredit", "amount": 24000 },
+            { "account": "2620", "side": "kredit", "amount": 2400 },
+            { "account": "2610", "side": "kredit", "amount": 1000 }
+        ],
+        "level": 11
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Vid representation, till exempel en kundlunch, får du alltid dra av momsen på hela notan.",
+        "hint": "Skatteverket har en beloppsgräns för momsavdrag vid representation.",
+        "correctAnswer": false,
+        "explanation": "Vid måltidsrepresentation får du bara dra av momsen på högst 300 kr exkl. moms per person och tillfälle. Resten av momsen blir en kostnad.",
+        "level": 11
+    },
+    {
+        "description": "Du bjuder en kund på lunch. Ni är två personer och notan är 1 120 kr inkl. moms (12 %). Du betalar från företagskontot. Kontera representationen.",
+        "hint": "Momsavdraget är begränsat till moms på 300 kr per person: 2 × 300 × 12 % = 72 kr. Resten (1 120 − 72) bokförs på 6072 (Representation, ej avdragsgill), eftersom måltider vid representation inte är avdragsgilla.",
+        "correctAnswer": [
+            { "account": "6072", "side": "debet", "amount": 1048 },
+            { "account": "2640", "side": "debet", "amount": 72 },
+            { "account": "1930", "side": "kredit", "amount": 1120 }
+        ],
+        "level": 11
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Drivmedel till företagets bil bokförs på konto 5610 Driftkostnader bilar.",
+        "hint": "Vad är drivmedel för typ av kostnad för bilen?",
+        "correctAnswer": true,
+        "explanation": "Drivmedel, reparationer och service på företagets bilar är driftkostnader och bokförs på 5610.",
+        "level": 11
+    },
+    {
+        "description": "Du får en faktura från verkstaden för reparation av företagets bil på 3 200 kr exkl. moms (25 %). Fakturan betalas senare. Kontera fakturan.",
+        "hint": "Reparation av bil är en driftkostnad (5610). Betalning senare innebär leverantörsskuld.",
+        "correctAnswer": [
+            { "account": "5610", "side": "debet", "amount": 3200 },
+            { "account": "2640", "side": "debet", "amount": 800 },
+            { "account": "2440", "side": "kredit", "amount": 4000 }
+        ],
+        "level": 11
+    }
+]

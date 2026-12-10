@@ -11,7 +11,10 @@ const accounts = {
         { number: "1259", name: "Ack. avskrivningar på datorer" },
         { number: "1400", name: "Varulager" },
         { number: "1510", name: "Kundfordringar" },
+        { number: "1515", name: "Osäkra kundfordringar" },
+        { number: "1519", name: "Nedskrivning av kundfordringar" },
         { number: "1580", name: "Fordran kontokort" },
+        { number: "1610", name: "Förskott till anställda" },
         { number: "1630", name: "Skattekonto" },
         { number: "1710", name: "Förutbetald hyra" },
         { number: "1730", name: "Förutbetald försäkring" },
@@ -34,6 +37,7 @@ const accounts = {
         { number: "2350", name: "Banklån" },
         { number: "2440", name: "Leverantörsskulder" },
         { number: "2490", name: "Övriga skulder" },
+        { number: "2510", name: "Skatteskulder" },
         { number: "2610", name: "Utgående moms, 25%" },
         { number: "2620", name: "Utgående moms, 12%" },
         { number: "2630", name: "Utgående moms, 6%" },
@@ -43,6 +47,9 @@ const accounts = {
         { number: "2650", name: "Momsredovisning" },
         { number: "2710", name: "Personalens skatter" },
         { number: "2730", name: "Skuld for sociala avgifter" },
+        { number: "2898", name: "Outtagen vinstutdelning" },
+        { number: "2920", name: "Upplupna semesterlöner" },
+        { number: "2940", name: "Upplupna sociala avgifter" },
         { number: "2960", name: "Upplupen ränta" },
         { number: "2990", name: "Upplupna kostnader och förutbetalda intakter" }
     ],
@@ -50,6 +57,7 @@ const accounts = {
         { number: "3010", name: "Varuförsäljning" },
         { number: "3030", name: "Utförda uppdrag" },
         { number: "3730", name: "Lämnade rabatter" },
+        { number: "3740", name: "Öres- och kronutjämning" },
         { number: "3960", name: "Kursvinster" },
         { number: "3973", name: "Vinst vid avyttring" }
     ],
@@ -68,13 +76,21 @@ const accounts = {
         { number: "5800", name: "Resekostnader" },
         { number: "5900", name: "Reklam" },
         { number: "6040", name: "Kontokortsavgifter" },
+        { number: "6072", name: "Representation, ej avdragsgill" },
         { number: "6100", name: "Kontorsmaterial" },
         { number: "6200", name: "Tele och post" },
         { number: "6310", name: "Försäkringar" },
+        { number: "6351", name: "Konstaterade kundförluster" },
+        { number: "6352", name: "Befarade kundförluster" },
         { number: "6500", name: "Övriga externa tjänster" },
+        { number: "6970", name: "Tidningar och facklitteratur" },
         { number: "6990", name: "Övriga kostnader" },
         { number: "7010", name: "Löner" },
+        { number: "7090", name: "Förändring av semesterlöneskuld" },
+        { number: "7321", name: "Skattefria traktamenten" },
+        { number: "7331", name: "Skattefria bilersättningar" },
         { number: "7510", name: "Arbetsgivaravgifter" },
+        { number: "7519", name: "Sociala avgifter för semesterlöner" },
         { number: "7832", name: "Avskrivning mask/inve" },
         { number: "7834", name: "Avskrivning bilar" },
         { number: "7973", name: "Förlust vid avyttring" },
@@ -87,6 +103,7 @@ const accounts = {
         { number: "8410", name: "Räntekostnader" },
         { number: "8420", name: "Erlagd dröjmålsränta" },
         { number: "8430", name: "Valutakursförluster" },
+        { number: "8910", name: "Skatt på årets resultat" },
         { number: "8999", name: "Årets resultat" }
     ]
 };
@@ -463,7 +480,7 @@ async function init() {
     const startLevel = levelParam ? parseInt(levelParam, 10) : 1;
 
     // Ladda angiven nivå eller nivå 1 som standard
-    await loadLevel(startLevel >= 1 && startLevel <= 10 ? startLevel : 1);
+    await loadLevel(levelFiles[startLevel] ? startLevel : 1);
 
     // Om man kom med event-parameter, hoppa till den övningen
     if (eventParam) {
@@ -531,6 +548,13 @@ function loadEvent() {
     document.getElementById('next-event').style.display = 'none';
     document.getElementById('check-answer').style.display = 'block';
     document.getElementById('skip-event').style.display = 'block';
+    document.getElementById('show-hint').style.display = '';
+
+    // Uppdatera uppgiftslistan (markera aktuell uppgift) om den är öppen
+    const taskFinder = document.getElementById('task-finder');
+    if (taskFinder && taskFinder.open) {
+        renderTaskList();
+    }
 
     // Dölj mini-balansräkningen vid ny uppgift
     hideMiniBalance();
@@ -1815,7 +1839,10 @@ const wikiPages = {
     7: 'loner.html',
     8: 'periodiseringar.html',
     9: 'mer-periodiseringar.html',
-    10: 'eu-import-valuta.html'
+    10: 'eu-import-valuta.html',
+    11: 'vardagliga-kostnader.html',
+    12: 'eget-kapital-aktiebolag.html',
+    13: 'rabatter-kundforluster.html'
 };
 
 // Visa ledtråd
@@ -1971,7 +1998,10 @@ const levelFiles = {
     7: 'loner.json',
     8: 'periodiseringar.json',
     9: 'mer-periodiseringar.json',
-    10: 'eu-import-valuta.json'
+    10: 'eu-import-valuta.json',
+    11: 'vardagliga-kostnader.json',
+    12: 'eget-kapital-aktiebolag.json',
+    13: 'rabatter-kundforluster.json'
 };
 
 // Aktuell vald nivå
@@ -2081,8 +2111,206 @@ function resetGame() {
     loadEvent();
 }
 
+// ==========================================
+// HITTA UPPGIFT (sök och hoppa direkt till en övning)
+// ==========================================
+
+let allTasks = null;          // Index över alla uppgifter i alla nivåer
+let allTasksPromise = null;
+
+const taskTypeLabels = {
+    'classic': 'Kontering',
+    'drag-to-side': 'Dra till debet/kredit',
+    'true-false': 'Sant eller falskt'
+};
+
+// Hämta nivånamn från dropdownen, t.ex. "Periodiseringar och avyttringar"
+function getLevelName(levelNumber) {
+    const option = document.querySelector(`#level-select option[value="${levelNumber}"]`);
+    return option ? option.textContent.replace(/^Nivå \d+\s*-\s*/, '') : '';
+}
+
+// Ladda alla nivåfiler en gång och bygg ett sökbart index
+function loadAllTasks() {
+    if (allTasksPromise) return allTasksPromise;
+
+    allTasksPromise = Promise.all(
+        Object.entries(levelFiles).map(async ([levelNumber, fileName]) => {
+            try {
+                const response = await fetch(fileName);
+                if (!response.ok) return [];
+                const levelEvents = await response.json();
+                return levelEvents.map((event, index) => {
+                    const type = event.type || 'classic';
+                    const text = type === 'true-false' && event.statement
+                        ? `Sant eller falskt: ${event.statement}`
+                        : event.description;
+                    return {
+                        level: parseInt(levelNumber, 10),
+                        index,
+                        type,
+                        text,
+                        searchText: `${text} ${event.hint || ''} ${getLevelName(levelNumber)}`.toLowerCase()
+                    };
+                });
+            } catch (error) {
+                console.error(error);
+                return [];
+            }
+        })
+    ).then(results => {
+        allTasks = results.flat();
+        return allTasks;
+    });
+
+    return allTasksPromise;
+}
+
+// Matchar ett sökord mot texten. Jämför ordstammar så att t.ex.
+// "försäljning" hittar "säljer" och "maskiner" hittar "maskin".
+function wordStem(word) {
+    return word.slice(0, Math.max(4, Math.ceil(word.length * 0.6)));
+}
+
+function queryWordMatches(queryWord, textWords) {
+    const queryStem = wordStem(queryWord);
+    return textWords.some(textWord => {
+        if (textWord.startsWith(queryStem)) return true;
+        // Sammansatta ord: "försäljning" innehåller stammen "sälj" från "säljer"
+        if (textWord.length < 4) return false;
+        return queryWord.indexOf(wordStem(textWord)) > 0;
+    });
+}
+
+function searchTasks(query) {
+    const stopWords = new Set(['av', 'en', 'ett', 'och', 'på', 'med', 'till', 'för', 'om', 'att', 'i', 'den', 'det', 'du', 'jag', 'vill']);
+    const queryWords = query.toLowerCase().split(/[^a-zåäö0-9]+/)
+        .filter(w => w.length >= 2 && !stopWords.has(w));
+
+    if (queryWords.length === 0) return [];
+
+    const scored = allTasks.map(task => {
+        const textWords = task.searchText.split(/[^a-zåäö0-9]+/).filter(Boolean);
+        const score = queryWords.filter(w => queryWordMatches(w, textWords)).length;
+        return { task, score };
+    }).filter(r => r.score > 0);
+
+    // Visa i första hand uppgifter som matchar alla sökord
+    const best = Math.max(0, ...scored.map(r => r.score));
+    return scored.filter(r => r.score === best).map(r => r.task);
+}
+
+// Rendera listan med uppgifter
+async function renderTaskList() {
+    const list = document.getElementById('task-list');
+    const info = document.getElementById('task-finder-info');
+    const searchInput = document.getElementById('task-search');
+    if (!list || !info) return;
+
+    if (!allTasks) {
+        info.textContent = 'Laddar uppgifter...';
+        await loadAllTasks();
+    }
+
+    const query = searchInput ? searchInput.value.trim() : '';
+    let tasks;
+    if (query) {
+        tasks = searchTasks(query);
+        info.textContent = tasks.length > 0
+            ? `${tasks.length} uppgifter matchar ”${query}”. Klicka för att gå direkt till uppgiften.`
+            : `Inga uppgifter matchar ”${query}”. Prova ett annat ord.`;
+    } else {
+        tasks = allTasks.filter(t => t.level === selectedLevel);
+        info.textContent = `Alla uppgifter på nivå ${selectedLevel} – ${getLevelName(selectedLevel)}. Skriv ovan för att söka i alla nivåer.`;
+    }
+
+    list.innerHTML = '';
+    tasks.forEach(task => {
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'task-item';
+        if (task.level === selectedLevel && task.index === currentEventIndex) {
+            button.classList.add('current');
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'task-meta';
+
+        const levelTag = document.createElement('span');
+        levelTag.className = 'task-tag';
+        levelTag.textContent = `Nivå ${task.level}: ${getLevelName(task.level)} · uppgift ${task.index + 1}`;
+
+        const typeTag = document.createElement('span');
+        typeTag.className = 'task-tag type';
+        typeTag.textContent = taskTypeLabels[task.type] || task.type;
+
+        meta.append(levelTag, typeTag);
+
+        const text = document.createElement('div');
+        text.className = 'task-text';
+        text.textContent = task.text;
+
+        button.append(meta, text);
+        button.addEventListener('click', () => jumpToTask(task.level, task.index));
+
+        li.appendChild(button);
+        list.appendChild(li);
+    });
+}
+
+// Gå direkt till en viss uppgift
+async function jumpToTask(levelNumber, eventIndex) {
+    if (levelNumber !== selectedLevel) {
+        await loadLevel(levelNumber);
+    }
+    if (eventIndex < 0 || eventIndex >= events.length) return;
+
+    currentEventIndex = eventIndex;
+    loadEvent();
+
+    // Dölj introt om det fortfarande visas
+    const intro = document.getElementById('intro');
+    if (intro) intro.style.display = 'none';
+
+    // Uppdatera adressen så att uppgiften kan bokmärkas eller delas
+    const url = new URL(window.location.href);
+    url.searchParams.set('level', levelNumber);
+    url.searchParams.set('event', eventIndex);
+    history.replaceState(null, '', url);
+}
+
+function setupTaskFinder() {
+    const finder = document.getElementById('task-finder');
+    const searchInput = document.getElementById('task-search');
+    if (!finder || !searchInput) return;
+
+    finder.addEventListener('toggle', () => {
+        if (finder.open) {
+            renderTaskList();
+            searchInput.focus();
+        }
+    });
+
+    let searchTimer = null;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(renderTaskList, 150);
+    });
+
+    // Enter i sökfältet ska inte trigga "Kontrollera svar"
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
+}
+
 // Event listeners
 function setupEventListeners() {
+    setupTaskFinder();
+
     document.getElementById('add-row').addEventListener('click', addBookingRow);
     document.getElementById('check-answer').addEventListener('click', checkAnswer);
     document.getElementById('next-event').addEventListener('click', nextEvent);

@@ -43,10 +43,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Om utgående moms är större än ingående moms har företaget en momsskuld.",
+        "statement": "Om ingående moms är större än utgående moms har företaget en momsskuld.",
         "hint": "Tänk på vad som händer när du tar ut mer moms än du betalar.",
-        "correctAnswer": true,
-        "explanation": "När utgående moms > ingående moms ska företaget betala mellanskillnaden till staten.",
+        "correctAnswer": false,
+        "explanation": "Om ingående moms är större än utgående har företaget betalat mer moms än det tagit ut och får pengar tillbaka från Skatteverket. Det är en momsfordran, inte en skuld.",
         "level": 4
     },
     {
@@ -125,10 +125,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Ingående moms nollställs genom att kreditera 2640.",
+        "statement": "Ingående moms nollställs genom att debitera 2640.",
         "hint": "Tänk på att ingående moms har debetsaldo.",
-        "correctAnswer": true,
-        "explanation": "Ingående moms har debetsaldo och nollställs genom att kreditera kontot.",
+        "correctAnswer": false,
+        "explanation": "Ingående moms har ett debetsaldo. För att nollställa kontot krediterar du det, inte debiterar.",
         "level": 4
     },
     {

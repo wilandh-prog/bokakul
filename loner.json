@@ -34,22 +34,21 @@
         "level": 7
     },
     {
-        "description": "Du betalar ut lön på 30 000 kr brutto. Personalskatt är 32%. Kontera löneutbetalningen.",
-        "hint": "Skatt = 30 000 × 32% = 9 600 kr. Nettolön = 20 400 kr.",
+        "description": "Vid bokslutet har de anställda tjänat in semester som ännu inte tagits ut. Semesterlöneskulden är 18 000 kr. Bokför skulden.",
+        "hint": "Semester som är intjänad men inte uttagen är en kostnad för året (7090 Förändring av semesterlöneskuld) och en skuld (2920 Upplupna semesterlöner).",
         "correctAnswer": [
-            { "account": "7010", "side": "debet", "amount": 30000 },
-            { "account": "2710", "side": "kredit", "amount": 9600 },
-            { "account": "1930", "side": "kredit", "amount": 20400 }
+            { "account": "7090", "side": "debet", "amount": 18000 },
+            { "account": "2920", "side": "kredit", "amount": 18000 }
         ],
         "level": 7
     },
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Arbetsgivaravgifter beräknas på bruttolönen.",
+        "statement": "Arbetsgivaravgifter beräknas på nettolönen.",
         "hint": "Tänk på vad som är beräkningsunderlaget för arbetsgivaravgifter.",
-        "correctAnswer": true,
-        "explanation": "Arbetsgivaravgifter beräknas på bruttolönen, normalt 31,42%.",
+        "correctAnswer": false,
+        "explanation": "Arbetsgivaravgifter beräknas på bruttolönen, alltså lönen före skatteavdrag, normalt 31,42 %.",
         "level": 7
     },
     {
@@ -76,11 +75,11 @@
         "level": 7
     },
     {
-        "description": "Du ska bokföra arbetsgivaravgifter på en bruttolön på 40 000 kr. Arbetsgivaravgiften är 31,42%. Kontera.",
-        "hint": "Arbetsgivaravgift = 40 000 × 31,42% = 12 568 kr.",
+        "description": "En anställd ber om förskott på lönen och får 5 000 kr utbetalt från företagskontot. Kontera förskottet.",
+        "hint": "Ett löneförskott är ingen lönekostnad ännu. Det är en fordran på den anställde (1610 Förskott till anställda).",
         "correctAnswer": [
-            { "account": "7510", "side": "debet", "amount": 12568 },
-            { "account": "2730", "side": "kredit", "amount": 12568 }
+            { "account": "1610", "side": "debet", "amount": 5000 },
+            { "account": "1930", "side": "kredit", "amount": 5000 }
         ],
         "level": 7
     },
@@ -128,10 +127,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Konto 7010 är ett kostnadskonto för löner.",
+        "statement": "Konto 7010 Löner är ett skuldkonto.",
         "hint": "Titta på kontonumret - 7xxx är personalkostnader.",
-        "correctAnswer": true,
-        "explanation": "Konton som börjar på 7 är personalkostnader. 7010 är löner till tjänstemän.",
+        "correctAnswer": false,
+        "explanation": "Konton som börjar på 7 är personalkostnader. 7010 är ett kostnadskonto. Skulden för skatten hamnar däremot på 2710.",
         "level": 7
     },
     {
@@ -180,14 +179,12 @@
         "level": 7
     },
     {
-        "description": "Lön och arbetsgivaravgifter: Bruttolön 28 000 kr, skatt 32%, arbetsgivaravgift 31,42%. Kontera löneutbetalning och arbetsgivaravgifter.",
-        "hint": "Skatt = 8 960 kr, netto = 19 040 kr. Arbetsgivaravgift = 28 000 × 31,42% = 8 798 kr.",
+        "description": "En anställd har bruttolön 30 000 kr och bilförmån med ett förmånsvärde på 4 000 kr. Skatten är 30 % och beräknas på lön plus förmån. Kontera löneutbetalningen från företagskontot.",
+        "hint": "Skatt = (30 000 + 4 000) × 30 % = 10 200 kr. Förmånen betalas inte ut i pengar, så nettolönen blir 30 000 − 10 200 = 19 800 kr.",
         "correctAnswer": [
-            { "account": "7010", "side": "debet", "amount": 28000 },
-            { "account": "2710", "side": "kredit", "amount": 8960 },
-            { "account": "1930", "side": "kredit", "amount": 19040 },
-            { "account": "7510", "side": "debet", "amount": 8798 },
-            { "account": "2730", "side": "kredit", "amount": 8798 }
+            { "account": "7010", "side": "debet", "amount": 30000 },
+            { "account": "2710", "side": "kredit", "amount": 10200 },
+            { "account": "1930", "side": "kredit", "amount": 19800 }
         ],
         "level": 7
     },
@@ -228,85 +225,66 @@
         "level": 7
     },
     {
-        "description": "Hela kedjan: Bruttolön 40 000 kr, skatt 32%, arbetsgivaravgift 31,42%. Kontera lön, avgifter, överför till skattekonto och betala till Skatteverket.",
-        "hint": "Skatt = 12 800 kr, netto = 27 200 kr. Avgift = 12 568 kr. Överför 25 368 kr till skattekonto och betala.",
+        "description": "Vid bokslutet är semesterlöneskulden 20 000 kr. Bokför både skulden och de sociala avgifterna på den (31,42 %).",
+        "hint": "Semesterlöneskuld: debet 7090, kredit 2920. Sociala avgifter: 20 000 × 31,42 % = 6 284 kr, debet 7519 och kredit 2940 Upplupna sociala avgifter.",
         "correctAnswer": [
-            { "account": "7010", "side": "debet", "amount": 40000 },
-            { "account": "2710", "side": "kredit", "amount": 12800 },
-            { "account": "1930", "side": "kredit", "amount": 27200 },
-            { "account": "7510", "side": "debet", "amount": 12568 },
-            { "account": "2730", "side": "kredit", "amount": 12568 },
-            { "account": "2710", "side": "debet", "amount": 12800 },
-            { "account": "2730", "side": "debet", "amount": 12568 },
-            { "account": "1630", "side": "kredit", "amount": 25368 },
-            { "account": "1630", "side": "debet", "amount": 25368 },
-            { "account": "1930", "side": "kredit", "amount": 25368 }
+            { "account": "7090", "side": "debet", "amount": 20000 },
+            { "account": "2920", "side": "kredit", "amount": 20000 },
+            { "account": "7519", "side": "debet", "amount": 6284 },
+            { "account": "2940", "side": "kredit", "amount": 6284 }
         ],
         "level": 7
     },
     {
-        "description": "Hela kedjan: Bruttolön 35 000 kr, skatt 28%, arbetsgivaravgift 31,42%. Kontera lön, avgifter, överför till skattekonto och betala till Skatteverket.",
-        "hint": "Skatt = 9 800 kr, netto = 25 200 kr. Avgift = 10 997 kr. Överför 20 797 kr till skattekonto och betala.",
-        "correctAnswer": [
-            { "account": "7010", "side": "debet", "amount": 35000 },
-            { "account": "2710", "side": "kredit", "amount": 9800 },
-            { "account": "1930", "side": "kredit", "amount": 25200 },
-            { "account": "7510", "side": "debet", "amount": 10997 },
-            { "account": "2730", "side": "kredit", "amount": 10997 },
-            { "account": "2710", "side": "debet", "amount": 9800 },
-            { "account": "2730", "side": "debet", "amount": 10997 },
-            { "account": "1630", "side": "kredit", "amount": 20797 },
-            { "account": "1630", "side": "debet", "amount": 20797 },
-            { "account": "1930", "side": "kredit", "amount": 20797 }
-        ],
-        "level": 7
-    },
-    {
-        "description": "Du betalar ut lön på 50 000 kr brutto. Personalskatt är 35%. Kontera löneutbetalningen.",
-        "hint": "Skatt = 17 500 kr. Nettolön = 32 500 kr.",
-        "correctAnswer": [
-            { "account": "7010", "side": "debet", "amount": 50000 },
-            { "account": "2710", "side": "kredit", "amount": 17500 },
-            { "account": "1930", "side": "kredit", "amount": 32500 }
-        ],
-        "level": 7
-    },
-    {
-        "description": "Du ska bokföra arbetsgivaravgifter på en bruttolön på 50 000 kr. Arbetsgivaravgiften är 31,42%. Kontera.",
-        "hint": "Arbetsgivaravgift = 50 000 × 31,42% = 15 710 kr.",
-        "correctAnswer": [
-            { "account": "7510", "side": "debet", "amount": 15710 },
-            { "account": "2730", "side": "kredit", "amount": 15710 }
-        ],
-        "level": 7
-    },
-    {
-        "description": "Lön och arbetsgivaravgifter: Bruttolön 45 000 kr, skatt 33%, arbetsgivaravgift 31,42%. Kontera löneutbetalning och arbetsgivaravgifter.",
-        "hint": "Skatt = 14 850 kr, netto = 30 150 kr. Arbetsgivaravgift = 14 139 kr.",
-        "correctAnswer": [
-            { "account": "7010", "side": "debet", "amount": 45000 },
-            { "account": "2710", "side": "kredit", "amount": 14850 },
-            { "account": "1930", "side": "kredit", "amount": 30150 },
-            { "account": "7510", "side": "debet", "amount": 14139 },
-            { "account": "2730", "side": "kredit", "amount": 14139 }
-        ],
-        "level": 7
-    },
-    {
-        "description": "Hela kedjan: Bruttolön 30 000 kr, skatt 30%, arbetsgivaravgift 31,42%. Kontera lön, avgifter, överför till skattekonto och betala till Skatteverket.",
-        "hint": "Skatt = 9 000 kr, netto = 21 000 kr. Avgift = 9 426 kr. Överför 18 426 kr till skattekonto och betala.",
+        "description": "Den anställde som fick 5 000 kr i löneförskott ska nu få sin månadslön: brutto 30 000 kr, skatt 30 %. Förskottet dras av. Kontera löneutbetalningen från företagskontot.",
+        "hint": "Skatt = 9 000 kr. Förskottet (1610) krediteras eftersom fordran på den anställde regleras. Utbetalt: 30 000 − 9 000 − 5 000 = 16 000 kr.",
         "correctAnswer": [
             { "account": "7010", "side": "debet", "amount": 30000 },
             { "account": "2710", "side": "kredit", "amount": 9000 },
-            { "account": "1930", "side": "kredit", "amount": 21000 },
-            { "account": "7510", "side": "debet", "amount": 9426 },
-            { "account": "2730", "side": "kredit", "amount": 9426 },
-            { "account": "2710", "side": "debet", "amount": 9000 },
-            { "account": "2730", "side": "debet", "amount": 9426 },
-            { "account": "1630", "side": "kredit", "amount": 18426 },
-            { "account": "1630", "side": "debet", "amount": 18426 },
-            { "account": "1930", "side": "kredit", "amount": 18426 }
+            { "account": "1610", "side": "kredit", "amount": 5000 },
+            { "account": "1930", "side": "kredit", "amount": 16000 }
         ],
+        "level": 7
+    },
+    {
+        "description": "En anställd har kört 40 mil med sin egen bil i tjänsten och får skattefri milersättning med 25 kr per mil. Ersättningen betalas från företagskontot. Kontera.",
+        "hint": "40 × 25 = 1 000 kr. Skattefri bilersättning bokförs på 7331. Den är skattefri, så ingen skatt eller arbetsgivaravgift tillkommer.",
+        "correctAnswer": [
+            { "account": "7331", "side": "debet", "amount": 1000 },
+            { "account": "1930", "side": "kredit", "amount": 1000 }
+        ],
+        "level": 7
+    },
+    {
+        "description": "En anställd har bruttolön 30 000 kr och bilförmån med förmånsvärde 4 000 kr. Bokför arbetsgivaravgifterna (31,42 %).",
+        "hint": "Arbetsgivaravgifter beräknas på lön plus förmån: 34 000 × 31,42 % = 10 682,80, avrundat till 10 683 kr.",
+        "correctAnswer": [
+            { "account": "7510", "side": "debet", "amount": 10683 },
+            { "account": "2730", "side": "kredit", "amount": 10683 }
+        ],
+        "level": 7
+    },
+    {
+        "description": "En anställd har varit på tjänsteresa och får skattefritt traktamente på totalt 900 kr. Det betalas från företagskontot. Kontera.",
+        "hint": "Skattefritt traktamente inom Sverige bokförs på 7321. Det är skattefritt, så ingen skatt eller arbetsgivaravgift tillkommer.",
+        "correctAnswer": [
+            { "account": "7321", "side": "debet", "amount": 900 },
+            { "account": "1930", "side": "kredit", "amount": 900 }
+        ],
+        "level": 7
+    },
+    {
+        "type": "drag-to-side",
+        "description": "En anställd får 4 000 kr i löneförskott från företagskontot. Dra kontona till rätt sida.",
+        "hint": "Förskottet är en fordran på den anställde, en tillgång som ökar på debet.",
+        "blocks": [
+            { "account": "1610", "name": "Förskott till anställda", "amount": 4000 },
+            { "account": "1930", "name": "Företagskonto", "amount": 4000 }
+        ],
+        "correctAnswer": {
+            "debet": ["1610"],
+            "kredit": ["1930"]
+        },
         "level": 7
     },
     {
@@ -334,6 +312,24 @@
             { "account": "1630", "side": "debet", "amount": 13541 },
             { "account": "1930", "side": "kredit", "amount": 13541 }
         ],
+        "level": 7
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Förmåner, till exempel fri bil, ingår i underlaget för arbetsgivaravgifter.",
+        "hint": "Förmåner räknas som en del av den anställdes ersättning.",
+        "correctAnswer": true,
+        "explanation": "Förmånsvärdet läggs ihop med bruttolönen. Både skatt och arbetsgivaravgifter beräknas på summan.",
+        "level": 7
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Skattefri milersättning och skattefritt traktamente ska bokföras på konto 7010 Löner.",
+        "hint": "Är ersättningarna lön?",
+        "correctAnswer": false,
+        "explanation": "Skattefria ersättningar är ingen lön. Milersättning bokförs på 7331 och traktamente på 7321, utan skatt och arbetsgivaravgifter.",
         "level": 7
     }
 ]

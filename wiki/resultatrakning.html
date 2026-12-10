@@ -30,6 +30,9 @@
                     <li><a href="periodiseringar.html">Periodiseringar</a></li>
                     <li><a href="mer-periodiseringar.html">Mer periodiseringar</a></li>
                     <li><a href="eu-import-valuta.html">EU, import och valuta</a></li>
+                    <li><a href="vardagliga-kostnader.html">Vardagliga kostnader</a></li>
+                    <li><a href="eget-kapital-aktiebolag.html">Eget kapital och aktiebolag</a></li>
+                    <li><a href="rabatter-kundforluster.html">Rabatter och kundförluster</a></li>
                 </ol>
             </nav>
 
@@ -53,19 +56,47 @@
                 <h3>Intäkter</h3>
                 <p>Konto 3xxx. Ökar i kredit. De du stöter på mest:</p>
                 <ul>
-                    <li>3000 Försäljning.</li>
-                    <li>3010 Försäljning av tjänster.</li>
-                    <li>3740 Öres- och kronutjämning.</li>
+                    <li>3010 Varuförsäljning.</li>
+                    <li>3030 Utförda uppdrag, alltså försäljning av tjänster.</li>
+                    <li>3973 Vinst vid avyttring, när du säljer en maskin eller bil för mer än den är värd i bokföringen.</li>
                 </ul>
 
                 <h3>Kostnader</h3>
                 <p>Konto 4xxx-7xxx. Ökar i debet. Några exempel:</p>
                 <ul>
-                    <li>4000 Inköp av varor.</li>
+                    <li>4010 Varuinköp.</li>
                     <li>5010 Lokalhyra.</li>
                     <li>6100 Kontorsmaterial.</li>
-                    <li>7010 Löner.</li>
+                    <li>7010 Löner och 7510 Arbetsgivaravgifter.</li>
+                    <li>7832 Avskrivningar på maskiner och inventarier.</li>
                 </ul>
+
+                <h3>Köp av en maskin är ingen kostnad direkt</h3>
+                <p>En vanlig fälla: köper företaget en maskin för 100 000 kr syns inte hela beloppet i årets resultaträkning. Maskinen används i flera år och tas därför upp som en tillgång i balansräkningen. Kostnaden fördelas över åren med avskrivningar, och det är bara årets avskrivning som syns i resultaträkningen.</p>
+
+                <h3>Finansiella poster</h3>
+                <p>Räntor hör inte till själva verksamheten och redovisas därför för sig, efter rörelseresultatet. Ränteintäkter bokförs på 8310 och ökar i kredit, precis som andra intäkter. Räntekostnader bokförs på 8410 och ökar i debet.</p>
+
+                <div class="kontering-example">
+                    <h4>Banken sätter in 1 200 kr i ränta på företagskontot:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>1930 Företagskonto</td>
+                            <td>1 200</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>8310 Ränteintäkter</td>
+                            <td></td>
+                            <td>1 200</td>
+                        </tr>
+                    </table>
+                </div>
 
                 <h3>Exempel</h3>
 
@@ -78,17 +109,17 @@
                             <th>Belopp</th>
                         </tr>
                         <tr>
-                            <td>Försäljning</td>
+                            <td>Varuförsäljning</td>
                             <td></td>
                             <td>100 000</td>
                         </tr>
                         <tr>
-                            <td>Inköp av varor</td>
+                            <td>Varuinköp</td>
                             <td></td>
                             <td>-40 000</td>
                         </tr>
                         <tr>
-                            <td>Hyra</td>
+                            <td>Lokalhyra</td>
                             <td></td>
                             <td>-15 000</td>
                         </tr>
@@ -98,12 +129,56 @@
                             <td>-30 000</td>
                         </tr>
                         <tr>
-                            <td><strong>Resultat</strong></td>
+                            <td><strong>Rörelseresultat</strong></td>
                             <td></td>
                             <td><strong>15 000</strong></td>
                         </tr>
+                        <tr>
+                            <td>Ränteintäkter</td>
+                            <td></td>
+                            <td>2 000</td>
+                        </tr>
+                        <tr>
+                            <td>Räntekostnader</td>
+                            <td></td>
+                            <td>-5 000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resultat efter finansiella poster</strong></td>
+                            <td></td>
+                            <td><strong>12 000</strong></td>
+                        </tr>
                     </table>
-                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Företaget gick med 15 000 kr i vinst.</p>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Verksamheten gick 15 000 kr plus. Efter räntorna blev vinsten 12 000 kr.</p>
+                </div>
+
+                <h3>Bokföra årets resultat</h3>
+                <p>Vid bokslutet förs årets resultat över till eget kapital. I appens övningar för enskild firma används 8999 Årets resultat och 2019 Årets resultat. I ett aktiebolag används 2099 i stället för 2019, se <a href="eget-kapital-aktiebolag.html">Eget kapital och aktiebolag</a>.</p>
+                <ul>
+                    <li><strong>Vinst:</strong> debet 8999, kredit 2019. Eget kapital ökar.</li>
+                    <li><strong>Förlust:</strong> debet 2019, kredit 8999. Eget kapital minskar.</li>
+                </ul>
+
+                <div class="kontering-example">
+                    <h4>Årets vinst 12 000 kr förs över till eget kapital:</h4>
+                    <table class="kontering-table">
+                        <tr>
+                            <th>Konto</th>
+                            <th>Debet</th>
+                            <th>Kredit</th>
+                        </tr>
+                        <tr>
+                            <td>8999 Årets resultat</td>
+                            <td>12 000</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2019 Årets resultat</td>
+                            <td></td>
+                            <td>12 000</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Räkna fram resultatet genom att summera alla intäkter (inklusive ränteintäkter) och dra av alla kostnader (inklusive räntekostnader).</p>
                 </div>
 
                 <h3>Resultaträkning kontra balansräkning</h3>

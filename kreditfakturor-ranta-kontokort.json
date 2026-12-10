@@ -46,10 +46,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Vid kortbetalning bokas hela beloppet som fordran på kortföretaget (1580).",
+        "statement": "Vid kortbetalning bokförs hela beloppet direkt på företagskontot 1930.",
         "hint": "Tänk på vad som händer direkt vid kortbetalning.",
-        "correctAnswer": true,
-        "explanation": "Hela försäljningsbeloppet bokas som fordran på kortföretaget. Avgiften dras först när kortföretaget betalar.",
+        "correctAnswer": false,
+        "explanation": "Pengarna kommer inte in direkt. Hela beloppet bokförs först som en fordran på kortföretaget (1580). Pengarna, minus avgiften, kommer in på 1930 när kortföretaget betalar.",
         "level": 6
     },
     {
@@ -193,10 +193,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Dröjsmålsränta du betalar till leverantörer bokförs på konto 8420.",
+        "statement": "Dröjsmålsränta du betalar till leverantörer bokförs på konto 8320.",
         "hint": "Tänk på att räntekostnader är utgifter för företaget.",
-        "correctAnswer": true,
-        "explanation": "Ränta du betalar är en kostnad och bokförs på 8420 (Räntekostnader).",
+        "correctAnswer": false,
+        "explanation": "Konto 8320 är för dröjsmålsränta du får (en intäkt). Ränta du betalar är en kostnad och bokförs på 8420.",
         "level": 6
     },
     {

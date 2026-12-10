@@ -43,10 +43,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Lagerminskning bokförs som debet 4900 och kredit 1400.",
+        "statement": "Lagerminskning bokförs som debet 1400 och kredit 4900.",
         "hint": "Tänk på vad som händer när lagret minskar.",
-        "correctAnswer": true,
-        "explanation": "Vid lagerminskning debiteras lagerförändring (4900) och krediteras varulager (1400).",
+        "correctAnswer": false,
+        "explanation": "Det är så en lagerökning bokförs. När lagret minskar krediteras 1400 Varulager och 4900 Lagerförändring debiteras.",
         "level": 8
     },
     {
@@ -84,10 +84,10 @@
     {
         "type": "true-false",
         "description": "Bedöm om påståendet är sant eller falskt.",
-        "statement": "Avskrivningar bokförs som en kostnad på konto 7832.",
+        "statement": "Avskrivningar minskar företagets pengar på banken samma år som de bokförs.",
         "hint": "Tänk på att avskrivning minskar en tillgångs värde över tid.",
-        "correctAnswer": true,
-        "explanation": "Avskrivningar på maskiner och inventarier bokförs som kostnad på konto 7832.",
+        "correctAnswer": false,
+        "explanation": "En avskrivning är en kostnad (7832) men ingen utbetalning. Pengarna betalades när tillgången köptes. Avskrivningen fördelar bara kostnaden över åren.",
         "level": 8
     },
     {

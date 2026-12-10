@@ -1,0 +1,247 @@
+[
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "En rabatt som står direkt på fakturan bokförs separat på konto 3730 Lämnade rabatter.",
+        "hint": "Vilket belopp är det kunden faktiskt ska betala?",
+        "correctAnswer": false,
+        "explanation": "En rabatt som dras direkt på fakturan påverkar bara försäljningsbeloppet. Du bokför nettobeloppet efter rabatt. Konto 3730 används för rabatter som lämnas i efterhand.",
+        "level": 13
+    },
+    {
+        "description": "Du säljer varor för 20 000 kr exkl. moms (25 %) på kredit. Kunden får 10 % rabatt direkt på fakturan. Kontera försäljningen.",
+        "hint": "Räkna först ut priset efter rabatt: 20 000 − 10 % = 18 000 kr. Momsen beräknas på beloppet efter rabatt.",
+        "correctAnswer": [
+            { "account": "1510", "side": "debet", "amount": 22500 },
+            { "account": "3010", "side": "kredit", "amount": 18000 },
+            { "account": "2610", "side": "kredit", "amount": 4500 }
+        ],
+        "level": 13
+    },
+    {
+        "description": "En kund som köpt varor på kredit får i efterhand en rabatt på 1 000 kr exkl. moms (25 %). Du skickar en kreditnota. Kontera rabatten.",
+        "hint": "Lämnad rabatt i efterhand bokförs på debet 3730. Den utgående momsen minskar (debet 2610) och kundfordran minskar (kredit 1510).",
+        "correctAnswer": [
+            { "account": "3730", "side": "debet", "amount": 1000 },
+            { "account": "2610", "side": "debet", "amount": 250 },
+            { "account": "1510", "side": "kredit", "amount": 1250 }
+        ],
+        "level": 13
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Du lämnar en kund en rabatt i efterhand på 1 000 kr inkl. moms. Dra kontona till rätt sida.",
+        "hint": "Rabatten och den minskade utgående momsen hamnar på debet. Kundfordran minskar.",
+        "blocks": [
+            { "account": "3730", "name": "Lämnade rabatter", "amount": 800 },
+            { "account": "2610", "name": "Utgående moms 25 %", "amount": 200 },
+            { "account": "1510", "name": "Kundfordringar", "amount": 1000 }
+        ],
+        "correctAnswer": {
+            "debet": ["3730", "2610"],
+            "kredit": ["1510"]
+        },
+        "level": 13
+    },
+    {
+        "description": "En kund betalar en faktura på 12 500 kr inkl. moms (25 %) inom 10 dagar och drar därför av 2 % kassarabatt. Pengarna kommer in på företagskontot. Kontera betalningen.",
+        "hint": "Kassarabatten är 2 % av 12 500 = 250 kr inkl. moms, alltså 200 kr rabatt + 50 kr moms. Hela kundfordran på 12 500 kr ska nollställas.",
+        "correctAnswer": [
+            { "account": "1930", "side": "debet", "amount": 12250 },
+            { "account": "3730", "side": "debet", "amount": 200 },
+            { "account": "2610", "side": "debet", "amount": 50 },
+            { "account": "1510", "side": "kredit", "amount": 12500 }
+        ],
+        "level": 13
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "När du får en rabatt i efterhand från en leverantör minskar din ingående moms.",
+        "hint": "Om inköpet blir billigare, vad händer med momsen du fick dra av?",
+        "correctAnswer": true,
+        "explanation": "En erhållen rabatt sänker inköpspriset och därmed den ingående momsen. Du krediterar 4730 Erhållna rabatter och 2640 Ingående moms.",
+        "level": 13
+    },
+    {
+        "description": "Du betalar en leverantörsfaktura på 10 000 kr inkl. moms (25 %) i tid och får 2 % kassarabatt. Du betalar från företagskontot. Kontera betalningen.",
+        "hint": "Rabatten är 200 kr inkl. moms: 160 kr erhållen rabatt (4730) och 40 kr som minskar ingående moms (2640). Hela leverantörsskulden nollställs.",
+        "correctAnswer": [
+            { "account": "2440", "side": "debet", "amount": 10000 },
+            { "account": "4730", "side": "kredit", "amount": 160 },
+            { "account": "2640", "side": "kredit", "amount": 40 },
+            { "account": "1930", "side": "kredit", "amount": 9800 }
+        ],
+        "level": 13
+    },
+    {
+        "description": "Din leverantör ger dig en årsbonus på 4 000 kr exkl. moms (25 %) som en kreditnota. Bonusen minskar din leverantörsskuld. Kontera kreditnotan.",
+        "hint": "Leverantörsskulden minskar (debet 2440). Erhållen rabatt och minskad ingående moms på kredit.",
+        "correctAnswer": [
+            { "account": "2440", "side": "debet", "amount": 5000 },
+            { "account": "4730", "side": "kredit", "amount": 4000 },
+            { "account": "2640", "side": "kredit", "amount": 1000 }
+        ],
+        "level": 13
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Du får en kreditnota från en leverantör: rabatt 2 500 kr inkl. moms. Dra kontona till rätt sida.",
+        "hint": "Skulden till leverantören minskar (debet). Rabatten och den ingående momsen krediteras.",
+        "blocks": [
+            { "account": "2440", "name": "Leverantörsskulder", "amount": 2500 },
+            { "account": "4730", "name": "Erhållna rabatter", "amount": 2000 },
+            { "account": "2640", "name": "Ingående moms", "amount": 500 }
+        ],
+        "correctAnswer": {
+            "debet": ["2440"],
+            "kredit": ["4730", "2640"]
+        },
+        "level": 13
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Öresavrundning vid kontantförsäljning bokförs på konto 3740.",
+        "hint": "Konto 3740 heter Öres- och kronutjämning.",
+        "correctAnswer": true,
+        "explanation": "Skillnaden när ett belopp avrundas till hela kronor bokförs på 3740 Öres- och kronutjämning.",
+        "level": 13
+    },
+    {
+        "description": "Du säljer en vara för 99 kr exkl. moms (25 %) kontant. Summan blir 123,75 kr och kunden betalar 124 kr. Kontera försäljningen.",
+        "hint": "Momsen är 24,75 kr. Kunden betalar 0,25 kr för mycket. Avrundningen bokförs på kredit 3740 (Öres- och kronutjämning).",
+        "correctAnswer": [
+            { "account": "1910", "side": "debet", "amount": 124 },
+            { "account": "3010", "side": "kredit", "amount": 99 },
+            { "account": "2610", "side": "kredit", "amount": 24.75 },
+            { "account": "3740", "side": "kredit", "amount": 0.25 }
+        ],
+        "level": 13
+    },
+    {
+        "description": "Ditt café säljer mat för 118 kr exkl. moms (12 %) kontant. Summan blir 132,16 kr och kunden betalar 132 kr. Kontera försäljningen.",
+        "hint": "Momsen är 14,16 kr. Kunden betalar 0,16 kr för lite. Avrundningen bokförs nu på debet 3740.",
+        "correctAnswer": [
+            { "account": "1910", "side": "debet", "amount": 132 },
+            { "account": "3740", "side": "debet", "amount": 0.16 },
+            { "account": "3010", "side": "kredit", "amount": 118 },
+            { "account": "2620", "side": "kredit", "amount": 14.16 }
+        ],
+        "level": 13
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Du säljer en vara för 159 kr exkl. moms (25 %). Summan blir 198,75 kr och kunden betalar 199 kr kontant. Dra kontona till rätt sida.",
+        "hint": "Kassan ökar. Försäljning, moms och den uppåt avrundade skillnaden hamnar på kredit.",
+        "blocks": [
+            { "account": "1910", "name": "Kassa", "amount": 199 },
+            { "account": "3010", "name": "Varuförsäljning", "amount": 159 },
+            { "account": "2610", "name": "Utgående moms 25 %", "amount": 39.75 },
+            { "account": "3740", "name": "Öres- och kronutjämning", "amount": 0.25 }
+        ],
+        "correctAnswer": {
+            "debet": ["1910"],
+            "kredit": ["3010", "2610", "3740"]
+        },
+        "level": 13
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Vid en befarad kundförlust får du direkt tillbaka momsen på fordran.",
+        "hint": "Vad är skillnaden mellan befarad och konstaterad kundförlust?",
+        "correctAnswer": false,
+        "explanation": "Momsen får bara återföras när förlusten är konstaterad, t.ex. vid konkurs. En befarad förlust bokförs exkl. moms (6352 mot 1519).",
+        "level": 13
+    },
+    {
+        "description": "En kund med en obetald faktura på 12 500 kr har fått betalningssvårigheter. Flytta fordran till osäkra kundfordringar.",
+        "hint": "Fordran flyttas från 1510 Kundfordringar till 1515 Osäkra kundfordringar. Hela beloppet inkl. moms flyttas.",
+        "correctAnswer": [
+            { "account": "1515", "side": "debet", "amount": 12500 },
+            { "account": "1510", "side": "kredit", "amount": 12500 }
+        ],
+        "level": 13
+    },
+    {
+        "description": "Vid bokslutet bedömer du att den osäkra kundfordran på 12 500 kr inkl. moms (25 %) troligen inte kommer att betalas. Bokför den befarade kundförlusten.",
+        "hint": "En befarad förlust bokförs exkl. moms: 12 500 / 1,25 = 10 000 kr. Debet 6352 Befarade kundförluster, kredit 1519 Nedskrivning av kundfordringar.",
+        "correctAnswer": [
+            { "account": "6352", "side": "debet", "amount": 10000 },
+            { "account": "1519", "side": "kredit", "amount": 10000 }
+        ],
+        "level": 13
+    },
+    {
+        "type": "drag-to-side",
+        "description": "Bokför en befarad kundförlust på 6 000 kr exkl. moms. Dra kontona till rätt sida.",
+        "hint": "Kostnaden för befarad förlust på debet. Nedskrivningen av fordran på kredit.",
+        "blocks": [
+            { "account": "6352", "name": "Befarade kundförluster", "amount": 6000 },
+            { "account": "1519", "name": "Nedskrivning av kundfordringar", "amount": 6000 }
+        ],
+        "correctAnswer": {
+            "debet": ["6352"],
+            "kredit": ["1519"]
+        },
+        "level": 13
+    },
+    {
+        "description": "En kund går i konkurs. Kundfordran på 12 500 kr inkl. moms (25 %) är bokförd på 1510 och kommer inte att betalas. Bokför den konstaterade kundförlusten.",
+        "hint": "Vid konstaterad förlust får du tillbaka momsen: 2 500 kr (debet 2610). Resten, 10 000 kr, är kostnad på 6351 Konstaterade kundförluster.",
+        "correctAnswer": [
+            { "account": "6351", "side": "debet", "amount": 10000 },
+            { "account": "2610", "side": "debet", "amount": 2500 },
+            { "account": "1510", "side": "kredit", "amount": 12500 }
+        ],
+        "level": 13
+    },
+    {
+        "type": "drag-to-side",
+        "description": "En kundförlust på 10 000 kr inkl. moms är konstaterad. Dra kontona till rätt sida.",
+        "hint": "Förlusten exkl. moms och den återförda utgående momsen på debet. Kundfordran försvinner på kredit.",
+        "blocks": [
+            { "account": "6351", "name": "Konstaterade kundförluster", "amount": 8000 },
+            { "account": "2610", "name": "Utgående moms 25 %", "amount": 2000 },
+            { "account": "1510", "name": "Kundfordringar", "amount": 10000 }
+        ],
+        "correctAnswer": {
+            "debet": ["6351", "2610"],
+            "kredit": ["1510"]
+        },
+        "level": 13
+    },
+    {
+        "description": "En osäker kundfordran på 25 000 kr inkl. moms (25 %) finns på 1515. Konkursförvaltaren betalar 5 000 kr till företagskontot och resten är förlorat. Kontera.",
+        "hint": "Förlusten är 20 000 kr inkl. moms: 16 000 kr kostnad (6351) och 4 000 kr återförd moms (2610). Hela 1515 nollställs.",
+        "correctAnswer": [
+            { "account": "1930", "side": "debet", "amount": 5000 },
+            { "account": "6351", "side": "debet", "amount": 16000 },
+            { "account": "2610", "side": "debet", "amount": 4000 },
+            { "account": "1515", "side": "kredit", "amount": 25000 }
+        ],
+        "level": 13
+    },
+    {
+        "description": "Förra året bokförde du en befarad kundförlust på 10 000 kr (6352 mot 1519) för en osäker fordran på 12 500 kr inkl. moms (25 %) på 1515. Nu är kunden i konkurs och förlusten konstaterad. Bokför den konstaterade förlusten och återför den tidigare nedskrivningen.",
+        "hint": "Steg 1: Konstaterad förlust: debet 6351 10 000, debet 2610 2 500, kredit 1515 12 500. Steg 2: Återför nedskrivningen: debet 1519 10 000, kredit 6352 10 000.",
+        "correctAnswer": [
+            { "account": "6351", "side": "debet", "amount": 10000 },
+            { "account": "2610", "side": "debet", "amount": 2500 },
+            { "account": "1515", "side": "kredit", "amount": 12500 },
+            { "account": "1519", "side": "debet", "amount": 10000 },
+            { "account": "6352", "side": "kredit", "amount": 10000 }
+        ],
+        "level": 13
+    },
+    {
+        "type": "true-false",
+        "description": "Bedöm om påståendet är sant eller falskt.",
+        "statement": "Konstaterade kundförluster bokförs på konto 6351.",
+        "hint": "Kundförluster är en övrig extern kostnad i kontogrupp 63.",
+        "correctAnswer": true,
+        "explanation": "Konstaterade kundförluster bokförs på 6351 och befarade på 6352.",
+        "level": 13
+    }
+]
