@@ -2,54 +2,87 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bokakul.se/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bokakul.se/om.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://bokakul.se/wiki/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bokakul.se/optionsindex/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bokakul.se/om.html</loc>
+    <lastmod>2026-01-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://bokakul.se/wiki/grundlaggande.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/forsaljning-inkop.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/moms.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/momsredovisning.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/resultatrakning.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/kreditfakturor.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/loner.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/periodiseringar.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/mer-periodiseringar.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bokakul.se/wiki/eu-import-valuta.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bokakul.se/wiki/eget-kapital-aktiebolag.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bokakul.se/wiki/rabatter-kundforluster.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bokakul.se/wiki/vardagliga-kostnader.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
