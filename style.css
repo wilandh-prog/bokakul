@@ -107,6 +107,7 @@ header h1 {
     display: flex;
     gap: 15px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 .stat {
@@ -987,28 +988,27 @@ main {
     height: 800px;
 }
 
-/* Highlight stat */
-.stat.highlight {
-    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-    border: 1px solid rgba(255, 193, 7, 0.3);
+/* Sekundära stats (streak, highscore, session): tonas ned så att poäng och nivå syns först */
+.stat.secondary {
+    background: transparent;
+    border: 1px solid #e9ecef;
+    padding: 6px 12px;
+    min-width: 70px;
 }
 
-.stat.highlight .value {
-    color: #e67e22;
+.stat.secondary:hover {
+    transform: none;
+    box-shadow: none;
 }
 
-.stat.highlight .label {
-    color: #c0392b;
+.stat.secondary .label {
+    font-size: 0.7em;
+    color: #888;
 }
 
-/* Session stats */
-.stat.session-stat {
-    background: rgba(102, 126, 234, 0.1);
-    border: 1px solid rgba(102, 126, 234, 0.2);
-}
-
-.stat.session-stat .value {
-    color: #667eea;
+.stat.secondary .value {
+    font-size: 1.05em;
+    color: #555;
 }
 
 /* Streak effects */

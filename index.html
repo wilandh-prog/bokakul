@@ -86,15 +86,15 @@
                     <span class="label">Nivå</span>
                     <span id="level" class="value">1</span>
                 </div>
-                <div class="stat">
+                <div class="stat secondary">
                     <span class="label">🔥 Streak</span>
                     <span id="streak" class="value streak-value">0</span>
                 </div>
-                <div class="stat highlight">
+                <div class="stat secondary">
                     <span class="label">🏆 Highscore</span>
                     <span id="high-score" class="value">0</span>
                 </div>
-                <div class="stat session-stat">
+                <div class="stat secondary session-stat">
                     <span class="label">Session</span>
                     <span id="session-stats" class="value">0/0</span>
                 </div>
@@ -105,7 +105,7 @@
             <h2>Lär dig bokföring genom att göra det</h2>
             <p>Bokföring lär man sig bäst genom praktisk övning. BokaKul ger dig affärshändelser som du konterar, med direkt feedback på dina svar.</p>
 
-            <button class="btn btn-primary intro-start-btn" onclick="document.getElementById('intro').style.display='none'">Börja öva</button>
+            <button class="btn btn-primary intro-start-btn" onclick="document.getElementById('intro').style.display='none'; try { localStorage.setItem('introDismissed', '1'); } catch (e) {}">Börja öva</button>
 
             <details class="intro-details">
                 <summary>Vad ingår? (13 nivåer)</summary>
@@ -128,6 +128,10 @@
 
             <p class="intro-cta">Gratis, direkt i webbläsaren, ingen registrering. Välj nivå nedan och börja öva, eller använd <em>Hitta en specifik uppgift</em> för att gå direkt till ett visst ämne. Vill du läsa på först? Se <a href="wiki/">wikin</a>.</p>
         </section>
+        <script>
+            // Återkommande besökare har redan klickat "Börja öva": visa inte introt igen
+            try { if (localStorage.getItem('introDismissed')) document.getElementById('intro').style.display = 'none'; } catch (e) {}
+        </script>
 
         <main id="main-content" aria-label="Övningsområde">
             <div class="level-selector">
